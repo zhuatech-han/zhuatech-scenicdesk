@@ -2,7 +2,7 @@
 
 # ScenicDesk · Scenic area entrance and cable car queues
 
-[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.0.0 · Spring Boot, Vue 3 and MySQL 8.4
+[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.1.0 · Spring Boot, Vue 3 and MySQL 8.4
 
 ScenicDesk manages two entrances and both directions of a cable car at one scenic site. Parties of one to eight people can change dates or switch queues before being called. If the destination is full, the original ticket stays valid. A successful change puts the party at the end of the new queue.
 
@@ -39,6 +39,14 @@ Compare parties, admissions and waiting times, then export CSV.
 Assign staff to a role and entrance.
 
 ![Assign staff to a role and entrance.](docs/images/accounts.png)
+
+Search by name or account and filter by status. View or edit an employee without losing your place in the list.
+
+![Employee details](docs/images/staff-detail.png)
+
+![Edit employee](docs/images/staff-edit.png)
+
+<img src="docs/images/staff-phone.png" width="224" alt="Staff list"> <img src="docs/images/staff-view.png" width="224" alt="Details"> <img src="docs/images/staff-form.png" width="224" alt="Edit">
 
 Grant calling, pausing, export or audit access.
 
@@ -90,6 +98,7 @@ npx playwright install chromium
 WEB_PORT=14732 node scripts/init-env.js .env.qa
 docker compose -p scenicdeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p scenicdeskqa --env-file .env.qa stop
 ```
 
